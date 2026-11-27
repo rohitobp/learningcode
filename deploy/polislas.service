@@ -1,0 +1,19 @@
+[Unit]
+Description=Polislas
+After=network.target
+
+[Service]
+User=polislas
+WorkingDirectory=/opt/polislas
+EnvironmentFile=/opt/polislas/.env
+Environment=HOST=127.0.0.1 PORT=3000 TRUST_PROXY=1 DATA_DIR=/opt/polislas/data
+ExecStart=/usr/bin/node server/index.mjs
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/polislas/data
+
+[Install]
+WantedBy=multi-user.target
