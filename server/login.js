@@ -14,7 +14,7 @@ form.addEventListener('submit', async e => {
     if (r.ok) return location.reload()
     error.textContent = (await r.json()).error
   } catch {
-    error.textContent = 'No hay conexión con el servidor'
+    error.textContent = 'Cannot reach the server'
   }
   button.disabled = false
 })

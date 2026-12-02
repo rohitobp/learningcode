@@ -276,16 +276,16 @@ async function api(req, res, url) {
   if (route === 'GET /api/session') return json(res, 200, { app: 'polislas', ok: authed(req) })
 
   if (route === 'POST /api/login') {
-    if (TRUST_PROXY && !isHttps(req)) return json(res, 403, { error: 'Solo se puede entrar por HTTPS' })
+    if (TRUST_PROXY && !isHttps(req)) return json(res, 403, { error: 'Sign-in only works over HTTPS' })
     const ip = clientIp(req)
     if (recentFails(ip).length >= MAX_FAILS || recentFails('*').length >= MAX_FAILS * 10)
-      return json(res, 429, { error: 'Demasiados intentos. Espera 15 minutos.' })
+      return json(res, 429, { error: 'Too many attempts. Wait 15 minutes.' })
     const { password } = (await readJson(req)) ?? {}
     if (!safeEqual(sha(password), sha(PASSWORD))) {
       addFail(ip)
       console.warn(`${new Date().toISOString()} contraseña incorrecta desde ${ip}`)
       await new Promise(r => setTimeout(r, 400))
-      return json(res, 401, { error: 'Contraseña incorrecta' })
+      return json(res, 401, { error: 'Wrong password' })
     }
     fails.delete(ip)
     setCookie(req, res, makeToken(), SESSION_DAYS * 86400)

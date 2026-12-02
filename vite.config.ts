@@ -6,15 +6,15 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         id: '/',
-        name: 'Polislas · aprende IA y programación',
-        short_name: 'Polislas',
-        description: 'Aprende los términos de la IA y la programación con comparaciones sencillas, tests con tiempo y repaso.',
-        lang: 'es',
+        name: 'Interview Prep',
+        short_name: 'Interview Prep',
+        description: 'Multiple-choice practice tests for full-stack, AI and methodology interviews.',
+        lang: 'en',
         start_url: '/',
         scope: '/',
         display: 'standalone',
@@ -25,10 +25,6 @@ export default defineConfig({
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-        shortcuts: [
-          { name: 'Repasar tarjetas', url: '/#/repaso' },
-          { name: 'Hacer un test', url: '/#/entrenar' },
         ],
       },
       workbox: {
